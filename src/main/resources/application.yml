@@ -1,0 +1,23 @@
+# Локальная базовая конфигурация
+server:
+  port: 8085  # Используем другой порт, так как 8080 занят
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://admin:admin123@localhost:8761/eureka/
+    enabled: true
+    fetch-registry: true
+    register-with-eureka: true
+
+# Включаем реактивное веб-приложение
+spring:
+  main:
+    web-application-type: reactive
+
+# Логирование для отладки
+logging:
+  level:
+    org.springframework.cloud.config: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+    com.aston: INFO
